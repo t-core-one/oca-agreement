@@ -110,6 +110,7 @@ class TestAgreement(TransactionCase):
             view_id=self.ref("agreement_legal.partner_agreement_form_view"),
             view_type="form",
         )
+        self.assertIsInstance(res["arch"], str)
         doc = etree.XML(res["arch"])
         field = doc.xpath("//field[@name='partner_contact_id']")
         self.assertEqual(field[0].get("readonly", ""), "bool(readonly)")

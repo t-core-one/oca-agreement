@@ -518,5 +518,5 @@ class Agreement(models.Model):
                 if old_r_modifier:
                     new_r_modifier = f"({old_r_modifier}) or ({new_r_modifier})"
                 node.attrib["readonly"] = new_r_modifier
-            res["arch"] = etree.tostring(doc)
+            res["arch"] = etree.tostring(doc, encoding="unicode")
         return res
